@@ -36,6 +36,7 @@ a {
 
 /* Tipografía editorial compartida por títulos y subtítulos */
 .encabezado__titulo,
+.hero__titulo,
 h1,
 h2,
 h3,
@@ -48,8 +49,8 @@ h3,
 }
 
 /* ==========================================================================
-   3. ENCABEZADO Y NAVEGACIÓN
-   Barra superior con título, menú flexible y botón hamburguesa para móvil.
+   3. ENCABEZADO, NAVEGACIÓN Y HERO
+   Barra superior, menú flexible, botón hamburguesa y portada de bienvenida.
    ========================================================================== */
 .encabezado {
     background-color: var(--color-principal);
@@ -104,6 +105,91 @@ h3,
     border-color: var(--color-acento);
 }
 
+/* Sección Hero: portada de bienvenida a ancho completo */
+.hero {
+    background: linear-gradient(135deg, var(--color-principal) 0%, #1f2b38 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 0;
+    border-bottom: 3px solid var(--color-acento);
+    box-shadow: none;
+    margin-bottom: 0;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.hero__contenedor {
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.hero__etiqueta {
+    display: inline-block;
+    color: var(--color-acento);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding: 4px 14px;
+    border: 1px solid rgba(176, 125, 79, 0.45);
+    border-radius: 20px;
+}
+
+.hero__titulo {
+    font-size: 2.3rem;
+    line-height: 1.25;
+    margin-bottom: 18px;
+    color: #ffffff;
+}
+
+.hero__descripcion {
+    font-size: 1.08rem;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 680px;
+    margin: 0 auto 28px auto;
+}
+
+.hero__acciones {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.hero__boton {
+    display: inline-block;
+    text-decoration: none;
+    font-family: 'Lora', serif;
+    font-weight: 500;
+    padding: 11px 28px;
+    border-radius: 5px;
+    transition: 0.25s ease;
+}
+
+.hero__boton--primario {
+    background-color: var(--color-acento);
+    color: #ffffff;
+    border: 1px solid var(--color-acento);
+}
+
+.hero__boton--primario:hover {
+    background-color: #9c6b3f;
+    transform: scale(1.05);
+}
+
+.hero__boton--secundario {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.hero__boton--secundario:hover {
+    border-color: var(--color-acento);
+    color: var(--color-acento);
+    transform: scale(1.05);
+}
+
 /* ==========================================================================
    4. CONTENEDOR PRINCIPAL Y TARJETAS
    Estructura central de la página y estilo base de tarjeta para bloques.
@@ -135,6 +221,17 @@ main {
     padding: 0;
 }
 
+/* Se mantiene .hero fuera del estilo de tarjeta blanca de section */
+.hero {
+    background: linear-gradient(135deg, var(--color-principal) 0%, #1f2b38 100%);
+    border: none;
+    border-radius: 0;
+    border-bottom: 3px solid var(--color-acento);
+    box-shadow: none;
+    margin-bottom: 0;
+    padding: 65px 20px;
+}
+
 .seccion__titulo {
     color: var(--color-principal);
     font-size: 1.8rem;
@@ -156,14 +253,15 @@ main {
     border-radius: 4px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
-/* Estilo base para imágenes de proyectos o secciones */
+
 .proyecto__imagen {
     display: block;
     width: 100%;
     height: auto;
     border-radius: 6px;
+    margin-top: 14px;
     margin-bottom: 14px;
-    object-fit: cover; /* Útil si más adelante fijas una altura (height) */
+    object-fit: cover;
 }
 
 /* ==========================================================================
@@ -291,6 +389,23 @@ main {
         transform: scale(1.03);
     }
 
+    .hero {
+        padding: 40px 16px;
+    }
+
+    .hero__titulo {
+        font-size: 1.55rem;
+    }
+
+    .hero__descripcion {
+        font-size: 0.96rem;
+    }
+
+    .hero__boton {
+        width: 100%;
+        max-width: 250px;
+    }
+
     .contenido {
         padding: 18px 12px;
     }
@@ -353,6 +468,14 @@ main {
     .habilidades {
         padding: 22px;
         margin-bottom: 24px;
+    }
+
+    .hero {
+        padding: 52px 24px;
+    }
+
+    .hero__titulo {
+        font-size: 1.95rem;
     }
 
     .encabezado__titulo {
